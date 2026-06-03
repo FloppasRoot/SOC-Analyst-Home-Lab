@@ -1,0 +1,25 @@
+Incident 03 - File Integrity Change Detected
+
+Summary:
+A test file was created, modified, and deleted inside C:\SOC-Lab\FIM-Test on Windows-Endpoint. Wazuh File Integrity Monitoring detected the file activity in real time and generated alerts.
+
+Evidence:
+- Agent: Windows-Endpoint
+- Monitored path: C:\SOC-Lab\FIM-Test
+- File: important-file.txt
+- Event observed: File deleted
+- Decoder: syscheck_deleted
+- Rule ID: 553
+- Rule level: 7
+- Mode: realtime
+- Hash values were recorded after the file event
+
+MITRE ATT&CK:
+- T1070.004 - File Deletion
+- T1485 - Data Destruction
+
+Conclusion:
+True positive lab simulation. The file deletion was intentional, but in a real environment a deleted or modified monitored file may indicate defense evasion, tampering, or destructive activity.
+
+Recommended Response:
+Review the changed file path, user context, timestamp, file hashes, and related process activity. If unauthorized, preserve evidence, identify the process responsible, restore the file from backup if needed, and investigate whether other files were changed.

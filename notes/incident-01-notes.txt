@@ -1,0 +1,22 @@
+Incident 01 - Suspicious PowerShell Execution
+
+Summary:
+A controlled PowerShell command was executed on Windows-Endpoint using -NoProfile and -ExecutionPolicy Bypass. Wazuh received Sysmon Event ID 1 process creation telemetry and generated PowerShell-related alerts.
+
+Evidence:
+- Agent: Windows-Endpoint
+- Command: powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "whoami; hostname; ipconfig"
+- Event source: Microsoft-Windows-Sysmon/Operational
+- Event ID: 1
+- Wazuh rules observed: 92027, 92205, 92213
+
+MITRE ATT&CK:
+- T1059.001 PowerShell
+- T1082 System Information Discovery
+- T1016 System Network Configuration Discovery
+
+Conclusion:
+True positive lab simulation. The command was intentionally executed for testing, but the behavior is suspicious and would require investigation in a real environment.
+
+Recommended Response:
+Review the process tree, command line, user account, parent process, and file path. If unauthorized, isolate the host and collect additional evidence.

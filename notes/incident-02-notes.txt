@@ -1,0 +1,25 @@
+Incident 02 - Failed Windows Login Attempts
+
+Summary:
+Three failed login attempts were generated on Windows-Endpoint. Wazuh detected the authentication failures and created alerts for Logon Failure - Unknown user or bad password.
+
+Evidence:
+- Agent: Windows-Endpoint
+- Event ID: 4625
+- Rule ID: 60122
+- Rule level: 5
+- Target username: analystt
+- Source IP: 127.0.0.1
+- Workstation: ANALYST
+- Logon type: 2
+- Status: 0xc000006d
+- SubStatus: 0xc000006a
+
+MITRE ATT&CK:
+- T1110 - Brute Force
+
+Conclusion:
+True positive lab simulation. The failed logins were intentionally generated to validate authentication monitoring. In a real environment, repeated 4625 events may indicate password guessing, brute force activity, or user error.
+
+Recommended Response:
+Review failed login frequency, target account, source system, logon type, and whether successful login followed the failures. If unauthorized, reset affected credentials, disable the account if necessary, and investigate the source host.

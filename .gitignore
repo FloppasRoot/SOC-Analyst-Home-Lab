@@ -1,0 +1,22 @@
+# Do not commit virtual machine files or local runtime data.
+*.vmdk
+*.vmem
+*.vmsn
+*.vmss
+*.nvram
+*.lck/
+*.log
+
+# Do not commit credentials, secrets, or exports that may contain passwords.
+*password*
+*secret*
+*credential*
+*.pem
+*.key
+wazuh-install-files.tar
+
+# Local OS/editor files.
+.DS_Store
+Thumbs.db
+desktop.ini
+
